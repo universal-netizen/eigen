@@ -9,6 +9,15 @@
 @media(max-width:900px){.navlinks{gap:14px}.product-grid{grid-template-columns:repeat(2,1fr)}.hero-grid{min-height:500px}.hero-art{height:360px}.bottle{transform:scale(.85) rotate(-5deg)}.story{gap:30px}}
 @media(max-width:650px){.wrap{width:min(100% - 30px,500px)}.topbar{font-size:10px}.nav{height:65px}.navlinks{display:none;position:absolute;top:105px;left:15px;right:15px;background:white;z-index:8;padding:20px;border-radius:15px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}.navlinks.show{display:flex}.menu{display:block}.nav-cta{display:none}.hero-grid{grid-template-columns:1fr;padding:54px 0 20px;gap:0}.hero-copy{text-align:center}.hero-copy .eyebrow{justify-content:center}.hero p{margin:0 auto}.hero-actions{justify-content:center}.trustline{justify-content:center}.hero-art{height:330px}.sun{width:270px;height:270px;right:12%;top:8%}.bottle{transform:scale(.78) rotate(-5deg)}.note1{left:0;bottom:12%}.note2{right:0;top:10%}.section{padding:65px 0}.benefits{grid-template-columns:1fr}.toolbar{align-items:stretch;flex-direction:column}.search{width:100%;min-width:0}.filters{flex-wrap:nowrap;overflow:auto;padding-bottom:5px}.filter{white-space:nowrap}.product-grid{gap:11px}.product-art{height:155px}.product-art.original-product{padding:8px}.product-info{padding:13px}.product h3{font-size:14px}.product p{font-size:10px}.story{grid-template-columns:1fr;gap:25px}.story-art{min-height:290px}.story-copy h2{font-size:36px}.quote blockquote{font-size:24px}.cta-box{padding:30px 24px;display:block;text-align:center}.cta h2{font-size:30px}.cta .btn{margin-top:22px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.wa-float{right:12px;bottom:12px;padding:13px 16px}}
 
+
+.modal-detail-content{color:#53645a;font-size:13px;line-height:1.75}
+.modal-detail-content h3{font-size:14px;color:#174d38;margin:20px 0 6px}
+.modal-detail-content p{margin:6px 0}
+.modal-detail-content ul{padding-left:20px;margin:6px 0}
+.modal-detail-content .detail-block{padding:13px 15px;background:#f2f6f0;border-radius:12px;margin:12px 0}
+.modal-detail-content .detail-faq{border-top:1px solid #e3eae1;padding:10px 0}
+.modal-detail-content .detail-faq b{color:#174d38;display:block;margin-bottom:3px}
+
 /* Product detail dialog */
 .product{cursor:pointer}
 .product .buy{cursor:pointer}
@@ -55,7 +64,7 @@
   <button class="product-modal-close" id="closeProductModal" aria-label="Tutup">&times;</button>
   <div class="product-modal-kicker">Informasi produk Eigen</div>
   <h2 id="modalProductName"></h2>
-  <p id="modalProductDescription"></p>
+  <div id="modalProductDescription" class="modal-detail-content"></div>
   <div class="product-modal-price" id="modalProductPrice"></div>
   <p class="product-modal-note">Informasi ini dirangkum dari katalog yang tersedia. Untuk komposisi lengkap, aturan penggunaan, stok, dan informasi izin edar, periksa kemasan serta konfirmasikan kepada pihak Eigen. Produk bukan pengganti diagnosis atau perawatan tenaga kesehatan.</p>
   <div class="product-modal-actions">
@@ -71,23 +80,59 @@
 const WHATSAPP_NUMBER = "GANTI_NOMOR_WHATSAPP";
 function waLink(message){if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){alert('Nomor WhatsApp penjualan belum diatur. Silakan isi WHATSAPP_NUMBER pada file index.html.');return '#produk'}return 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message)}
 
+
 const productDetails = {
- "GENMA":"Produk herbal. Katalog Eigen mencantumkan GENMA untuk kategori GERD, maag, dan asam lambung. Periksa komposisi, aturan pakai, serta peringatan pada kemasan sebelum digunakan.",
- "INFERIN":"Katalog Eigen menyebut Inferin sebagai produk insulin alami, diet alami, detox pankreas, herbal diabetes, kencing manis, dan herbal slimming. Informasi ini merupakan deskripsi katalog, bukan jaminan hasil atau pengganti terapi medis.",
- "CANA CANA":"Camilan kerupuk ikan gabus. Menurut halaman resmi, CANA CANA mengandung albumin dan protein, dibuat tanpa minyak, non-MSG, non-gluten, dan tanpa bahan pengawet. Komposisi yang dicantumkan: tepung tapioka, tepung sagu, ikan gabus, rempah segar, dan bumbu rasa kaldu jamur. Berat bersih 25 gram.",
- "GSE":"Katalog Eigen mencantumkan GSE sebagai produk herbal dengan keterangan jantung, detox pembuluh darah, penguat sel otak lansia, autis, anak, dan remaja. Periksa label resmi dan konsultasikan penggunaan dengan tenaga kesehatan.",
- "GSETATE":"Katalog Eigen mencantumkan GSETATE sebagai produk herbal dengan keterangan detox paru, TBC, bronchitis, dan pneumonia. Keterangan katalog bukan pengganti diagnosis maupun pengobatan medis.",
- "CANA BUMIN":"Produk herbal berbahan ikan gabus (albumin), dipasarkan dalam bentuk kapsul. Artikel Eigen menyebut bahan dasar ikan gabus Sumatera. Periksa label untuk komposisi lengkap dan aturan konsumsi.",
- "EIGEN OIL":"Minyak biji anggur murni. Katalog menyebut penggunaan untuk perawatan luar, termasuk luka bakar, luka pascaoperasi, luka diabetes, dan luka dekubitus. Untuk luka diabetes, luka terbuka, luka terinfeksi, atau luka yang memburuk, tetap perlukan penilaian tenaga medis; jangan mengandalkan minyak sebagai pengganti perawatan.",
- "BUMINFLOSS":"Food powder berbahan ikan gabus. Katalog menyebut sebagai bubuk albumin ikan gabus untuk bahan MPASI dan penambah nafsu makan. Periksa usia sasaran, komposisi, dan petunjuk penyajian pada kemasan.",
- "CANA BUMIN 2":"Produk herbal albumin berbahan ikan gabus. Katalog mencantumkan Cana Bumin 2 sebagai kapsul ikan gabus. Periksa komposisi dan petunjuk penggunaan pada kemasan."
+ "CANA CANA": {
+  intro:"CANA CANA adalah camilan kerupuk ikan gabus yang mengandung albumin dan protein. Menurut halaman produk Eigen, kerupuk disangrai menggunakan pasir higienis tanpa minyak, serta dibuat tanpa MSG, gluten, dan bahan pengawet.",
+  sections:[
+   ["Komposisi","Tepung tapioka, tepung sagu, ikan gabus, rempah segar, dan bumbu rasa kaldu jamur."],
+   ["FAQ","<div class='detail-faq'><b>Apakah bisa langsung dikonsumsi?</b>Sudah siap saji. Menurut keterangan produk, kerupuk telah digoreng/disangrai menggunakan pasir yang higienis dan bersih.</div><div class='detail-faq'><b>Apakah bisa dikonsumsi oleh bayi?</b>Halaman produk Eigen menyebut bahan yang digunakan non-MSG dan mengandung protein. Untuk bayi, pastikan kesesuaian usia, tekstur, risiko tersedak, dan konsultasikan dengan dokter anak sebelum diberikan.</div><div class='detail-faq'><b>Bisa dikonsumsi setiap hari?</b>Halaman produk menyatakan dapat dikonsumsi setiap hari. Tetap sesuaikan dengan kebutuhan dan pola makan seimbang.</div>"],
+   ["Informasi produk","P-IRT No. 6023277020345-23<br>Berat bersih: 25 gram."],
+   ["Cara penyajian","Dapat dikonsumsi langsung sebagai camilan atau dijadikan lauk pendamping nasi/makanan lainnya."],
+   ["Saran penyimpanan","Tutup rapat kemasan setelah dibuka. Simpan di tempat kering, terlindung dari sinar matahari langsung, pada suhu di bawah 30°C."]
+  ]
+ },
+ "GENMA":{
+  intro:"Produk herbal Eigen. Katalog yang Anda berikan mencantumkan GENMA untuk GERD, maag, dan asam lambung.",
+  sections:[["Informasi produk","Nama dan kategori mengikuti katalog produk Eigen."],["Komposisi dan aturan penggunaan","Komposisi, takaran, aturan konsumsi, peringatan, ukuran kemasan, serta nomor izin edar perlu mengikuti label kemasan resmi. Informasi rinci tersebut belum ditampilkan pada sumber publik yang berhasil saya akses."],["Catatan","Jangan menghentikan obat atau terapi yang diresepkan dokter. Keluhan lambung yang menetap atau berat perlu diperiksa tenaga kesehatan."]]
+ },
+ "INFERIN":{
+  intro:"Katalog Eigen mencantumkan INFERIN sebagai produk herbal dengan deskripsi terkait pankreas, diabetes/kencing manis, dan slimming.",
+  sections:[["Informasi produk","Deskripsi ini merupakan keterangan pemasaran pada katalog, bukan bukti bahwa produk dapat menggantikan insulin atau obat diabetes."],["Komposisi dan aturan penggunaan","Komposisi lengkap, dosis, peringatan, ukuran kemasan, dan nomor izin edar harus merujuk pada label resmi. Rincian tersebut belum tersedia pada halaman publik yang berhasil saya baca."],["Catatan penting","Diabetes memerlukan pemantauan dan penanganan medis. Jangan menghentikan insulin atau obat resep tanpa arahan dokter."]]
+ },
+ "GSE":{
+  intro:"Katalog Eigen menyebut GSE sebagai produk herbal dengan keterangan terkait jantung dan pembuluh darah.",
+  sections:[["Informasi produk","Deskripsi katalog juga menyebut penguat sel otak dan kelompok lansia, anak, serta remaja. Keterangan ini tidak boleh diartikan sebagai klaim pengobatan atau jaminan hasil."],["Komposisi dan aturan penggunaan","Komposisi, dosis, batas usia, peringatan, ukuran kemasan, serta nomor izin edar belum dapat diverifikasi dari halaman publik yang berhasil diakses. Ikuti label kemasan resmi."],["Catatan","Untuk keluhan jantung atau pembuluh darah, konsultasikan dengan tenaga kesehatan."]]
+ },
+ "GSETATE":{
+  intro:"Produk herbal Eigen. Katalog mencantumkan GSETATE dengan deskripsi terkait paru-paru, TBC, bronkitis, dan pneumonia.",
+  sections:[["Informasi produk","Deskripsi tersebut adalah keterangan katalog dan bukan pengganti diagnosis maupun terapi penyakit paru."],["Komposisi dan aturan penggunaan","Rincian komposisi, dosis, peringatan, ukuran kemasan, dan nomor izin edar perlu mengikuti label resmi produk; data rinci belum berhasil diverifikasi dari halaman publik."],["Catatan","TBC dan pneumonia memerlukan pemeriksaan serta pengobatan medis yang tepat. Jangan menunda konsultasi atau menghentikan obat dokter."]]
+ },
+ "CANA BUMIN":{
+  intro:"CANA BUMIN adalah suplemen berbahan dasar ikan gabus Sumatera. Artikel resmi Eigen menjelaskan ikan gabus sebagai sumber protein, terutama albumin.",
+  sections:[["Informasi dari artikel Eigen","Artikel Eigen menyebut konsumsi Cana Bumin sebelum makan, 3 kali sehari untuk orang dewasa dan 2 kali sehari untuk anak-anak. Pastikan aturan pada kemasan produk yang dibeli karena formula atau petunjuk dapat berubah."],["Komposisi dan ukuran kemasan","Komposisi lengkap, jumlah kapsul, dosis per kapsul, peringatan, dan nomor izin edar perlu dikonfirmasi melalui label kemasan resmi."],["Catatan","Suplemen bukan pengganti makanan bergizi, diagnosis, atau terapi medis. Untuk anak-anak, konsultasikan penggunaan dengan tenaga kesehatan."]]
+ },
+ "EIGEN OIL":{
+  intro:"EIGEN OIL adalah minyak biji anggur murni. Katalog Eigen mencantumkan pemakaian untuk perawatan luar pada kulit, termasuk area luka.",
+  sections:[["Informasi dari artikel Eigen","Artikel resmi Eigen membahas perawatan luka diabetes dan menekankan pentingnya menjaga kebersihan luka serta mengontrol kondisi kesehatan. Informasi tersebut bukan bukti bahwa minyak dapat menyembuhkan luka."],["Cara penggunaan dan komposisi","Gunakan hanya sesuai petunjuk label produk. Komposisi lengkap, cara pemakaian, ukuran kemasan, peringatan, dan nomor izin edar perlu dirujuk pada kemasan resmi."],["Catatan penting","Luka diabetes, luka operasi, luka bakar, luka terbuka, atau luka terinfeksi perlu dinilai tenaga medis. Jangan mengoleskan produk pada luka tanpa arahan tenaga kesehatan."]]
+ },
+ "BUMINFLOSS":{
+  intro:"BUMINFLOSS adalah food powder berbahan ikan gabus. Artikel resmi Eigen menyebut produk ini sebagai bubuk ikan gabus yang dapat dilarutkan ke air hangat atau dicampurkan ke makanan.",
+  sections:[["Informasi dari artikel Eigen","Artikel Eigen menyebut BUMINFLOSS diperkaya kalsium kompleks dan vitamin D. Artikel tersebut juga menyebut penggunaannya sebagai tambahan asupan nutrisi."],["Cara penyajian","Menurut artikel Eigen, bubuk dapat dilarutkan dalam segelas air hangat atau dicampurkan ke makanan. Ikuti takaran dan petunjuk pada kemasan produk."],["Komposisi dan peringatan","Komposisi lengkap, takaran saji, batas usia, alergen, ukuran kemasan, dan nomor izin edar perlu mengikuti label resmi. Untuk bayi/anak, konsultasikan pemberian dengan tenaga kesehatan."]]
+ },
+ "CANA BUMIN 2":{
+  intro:"Katalog Eigen mencantumkan CANA BUMIN 2 sebagai produk herbal albumin berbentuk kapsul ikan gabus dan kutuk.",
+  sections:[["Informasi produk","Nama dan deskripsi mengikuti katalog yang Anda berikan."],["Komposisi dan aturan penggunaan","Rincian komposisi, jumlah kapsul, dosis, peringatan, ukuran kemasan, dan nomor izin edar belum berhasil diverifikasi dari halaman publik. Silakan ikuti label kemasan resmi."],["Catatan","Suplemen bukan pengganti pola makan seimbang maupun perawatan medis. Untuk anak-anak, konsultasikan penggunaan dengan tenaga kesehatan."]]
+ }
 };
 function openProductModal(card){
  const name=card.querySelector('h3')?.textContent?.trim()||'Produk Eigen';
  const price=card.querySelector('.price')?.textContent?.trim()||'Hubungi Eigen untuk informasi harga';
  const modal=document.getElementById('productModal');
+ const detail=productDetails[name]||{intro:card.querySelector('.product-info p')?.textContent||'Silakan hubungi tim Eigen untuk informasi produk.',sections:[]};
  document.getElementById('modalProductName').textContent=name;
- document.getElementById('modalProductDescription').textContent=productDetails[name]||card.querySelector('.product-info p')?.textContent||'Silakan hubungi tim Eigen untuk informasi produk.';
+ const body=document.getElementById('modalProductDescription');
+ body.innerHTML='<div class="detail-block">'+detail.intro+'</div>'+detail.sections.map(section=>'<section><h3>'+section[0]+'</h3><div>'+section[1]+'</div></section>').join('');
  document.getElementById('modalProductPrice').textContent=price;
  document.getElementById('modalOrder').onclick=()=>{const url=waLink('Halo Eigen, saya ingin bertanya tentang '+name+'. Mohon info komposisi, aturan penggunaan, stok, dan pemesanan.');if(url!=='#produk')window.open(url,'_blank','noopener')};
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
