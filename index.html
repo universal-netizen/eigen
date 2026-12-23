@@ -60,7 +60,6 @@
   <p class="product-modal-note">Informasi ini dirangkum dari katalog yang tersedia. Untuk komposisi lengkap, aturan penggunaan, stok, dan informasi izin edar, periksa kemasan serta konfirmasikan kepada pihak Eigen. Produk bukan pengganti diagnosis atau perawatan tenaga kesehatan.</p>
   <div class="product-modal-actions">
    <button class="product-modal-order" id="modalOrder">Tanya & Pesan via WhatsApp</button>
-   <a class="product-modal-source" id="modalSource" href="https://eigenherbal.com/products" target="_blank" rel="noopener">Detail di website resmi ↗</a>
   </div>
  </div>
 </div>
@@ -90,8 +89,6 @@ function openProductModal(card){
  document.getElementById('modalProductName').textContent=name;
  document.getElementById('modalProductDescription').textContent=productDetails[name]||card.querySelector('.product-info p')?.textContent||'Silakan hubungi tim Eigen untuk informasi produk.';
  document.getElementById('modalProductPrice').textContent=price;
- const source=document.getElementById('modalSource');
- source.href=name==='EIGEN OIL'?'https://eigenherbal.com/products/eigel-oil-minyak-biji-anggur-murni-obat-luka-diabetes-pasca-operasi-luka-bakar-dan-luka-dekubitus':'https://eigenherbal.com/products';
  document.getElementById('modalOrder').onclick=()=>{const url=waLink('Halo Eigen, saya ingin bertanya tentang '+name+'. Mohon info komposisi, aturan penggunaan, stok, dan pemesanan.');if(url!=='#produk')window.open(url,'_blank','noopener')};
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
